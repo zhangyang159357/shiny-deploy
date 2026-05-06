@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>io.github.ecsdeploylite</id>
+    <name>ECS Deploy Lite</name>
+    <vendor email="dev@example.com">Internal Tools</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable
+                id="ecs.deploy.lite.settings"
+                displayName="ECS Deploy Lite"
+                instance="io.github.ecsdeploylite.settings.EcsDeployConfigurable"/>
+
+        <toolWindow
+                id="ECS Deploy"
+                anchor="right"
+                icon="/icons/ecs.svg"
+                factoryClass="io.github.ecsdeploylite.ui.EcsDeployToolWindowFactory"/>
+
+        <configurationType implementation="io.github.ecsdeploylite.run.EcsDeployRunConfigurationType"/>
+
+        <notificationGroup id="ECS Deploy Lite" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="EcsDeployLite.DeployCurrentProfile"
+                class="io.github.ecsdeploylite.actions.DeployCurrentProfileAction"
+                text="Deploy Current Profile to ECS"
+                description="Build, upload, switch release, restart, and health-check the current ECS Deploy Lite profile">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

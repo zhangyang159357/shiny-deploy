@@ -1,0 +1,42 @@
+# ECS Deploy Lite project config. Safe to commit: passwords are never exported.
+selectedProfile: "prod"
+profiles:
+  prod:
+    connection:
+      host: "47.xx.xx.xx"
+      port: 22
+      user: "deploy"
+      authMode: "SSH_AGENT" # SSH_AGENT, PRIVATE_KEY, PASSWORD
+      privateKey: "~/.ssh/aliyun-prod.pem"
+      batchMode: true
+      savePassword: false
+    build:
+      workingDir: "$PROJECT_DIR$"
+      command: "./gradlew clean bootJar -x test"
+      artifact: "build/libs/*.jar"
+    deploy:
+      remoteBaseDir: "/opt/apps/my-app"
+      remoteFileName: "app.jar"
+      useReleaseSymlink: true
+      keepReleases: 5
+    commands:
+      beforeDeploy: ""
+      afterUpload: "sudo systemctl restart my-app"
+      restart: "sudo systemctl restart my-app"
+      stop: "sudo systemctl stop my-app"
+    health:
+      command: "curl -fsS http://127.0.0.1:8080/actuator/health"
+      retries: 20
+      intervalSeconds: 3
+    logs:
+      command: "journalctl -u my-app -f -n 200"
+    systemd:
+      serviceName: "my-app"
+      description: "my-app service"
+      user: "deploy"
+      javaPath: "/usr/bin/java"
+      javaOptions: ""
+      environment: ""
+      restartSec: 5
+    safety:
+      confirmBeforeDeploy: true
